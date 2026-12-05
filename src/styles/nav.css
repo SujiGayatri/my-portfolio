@@ -1,0 +1,20 @@
+nav{position:fixed;z-index:3;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:.32rem;background:var(--surface);border:1px solid #5c3949;border-radius:4rem;box-shadow:0 5px 20px #140d1255}nav a{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.7rem .95rem;border-radius:2rem;text-transform:capitalize;color:var(--muted);font-size:.85rem;font-weight:600}nav a[aria-current],nav a:hover{color:var(--text)}nav i{position:absolute;inset:0;background:var(--burgundy);border-radius:inherit;z-index:-1}@media(max-width:860px){nav{bottom:.65rem}nav a{padding:.65rem .8rem}}@media(max-width:560px){nav{width:min(95%,24rem);bottom:max(.65rem,env(safe-area-inset-bottom))}nav a{flex:1;flex-direction:column;gap:.1rem;padding:.35rem .2rem;font-size:.75rem}}
+
+/* The hero extends behind the floating navigation. Section anchors retain clearance. */
+body { overflow:hidden; }
+#root { height:100svh; }
+#root main {
+  height:100%;
+  overflow-y:auto;
+  scroll-behavior:smooth;
+  scroll-padding-bottom:5rem;
+}
+#root nav { bottom:max(.65rem,env(safe-area-inset-bottom)); }
+@media(min-width:761px) {
+  .composition { min-height:max(25rem,calc(100svh - 9.5rem)); }
+}
+@media(prefers-reduced-motion:reduce) { #root main { scroll-behavior:auto; } }
+
+@media(min-width:761px) {
+  #root nav { bottom:max(1.15rem,env(safe-area-inset-bottom)); }
+}
